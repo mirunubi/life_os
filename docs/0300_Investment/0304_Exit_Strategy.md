@@ -2,10 +2,27 @@
 
 % root\docs\0300_Investment\0300_Investment_Readme.md %
 
+<< micropaedia layer >>
+
 < Purpose >
 
-Track exit rule and re-entry condition.
+Define exit rule and re-entry condition.
 
 < Scope >
 
-Exit logic documentation only.`r`n
+Exit logic documentation only.
+
+## Exit Strategy
+
+Target percentage zones:
+
+- 80%
+- 85%
+- 90%
+- 100%
+
+At each zone, review whether to hold, partially exit, or fully exit.
+
+Record the reason for the action taken.
+
+Exit planning exists before excitement so judgment stays disciplined.
