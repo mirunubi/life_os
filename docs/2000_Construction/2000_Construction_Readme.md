@@ -30,6 +30,11 @@ Construction Board tracks:
 - blockers
 - replanning
 - recovery
+- external changes
+- assumptions
+- validation
+- lessons learned
+- knowledge promotion
 
 ## Construction Knowledge Map
 
@@ -94,6 +99,20 @@ Purpose:
 - recover after interruption
 - keep plan changes reviewable
 
+### 6. Learning Layer
+
+- `2031 External Change`
+- `2032 Assumption`
+- `2033 Validation`
+- `2034 Lesson Learned`
+- `2035 Knowledge Promotion`
+
+Purpose:
+
+- learn from reality
+- validate assumptions
+- convert experience into reusable knowledge
+
 Construction Board is not a todo app.
 Todo manages tasks.
 Construction Board manages direction.
@@ -117,6 +136,7 @@ Construction Board answers:
 
 The construction domain preserves intention, progress, dependency, and decision history.`r`n
 The construction domain also preserves action evidence, blockers, replanning, and recovery.
+The construction domain also preserves external change, assumptions, validation, lessons, and knowledge promotion.
 
 Idea
 
@@ -158,3 +178,18 @@ Replanning
 
 ??
 Recovery
+
+??
+External Change
+
+??
+Assumption
+
+??
+Validation
+
+??
+Lesson Learned
+
+??
+Knowledge Promotion
