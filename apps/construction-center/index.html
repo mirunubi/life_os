@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Life Command Center</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div>
+          <div class="eyebrow">Life OS</div>
+          <h1>Life Command Center</h1>
+          <p class="sidebar-copy">2000 Construction System for daily direction, evidence, recovery, and review.</p>
+        </div>
+
+        <nav id="nav" class="nav" aria-label="Construction screens"></nav>
+
+        <div class="meta" id="meta"></div>
+      </aside>
+
+      <main class="main">
+        <header class="page-header">
+          <div>
+            <div class="eyebrow">Construction Board</div>
+            <h2 id="screen-title"></h2>
+            <p id="screen-description" class="page-description"></p>
+          </div>
+          <div class="header-stack">
+            <div class="header-actions">
+              <button type="button" class="secondary" data-action="export">Copy Snapshot</button>
+            </div>
+            <div id="focus-strip" class="focus-strip" aria-live="polite"></div>
+          </div>
+        </header>
+
+        <section id="summary" class="summary-grid"></section>
+        <section id="board" class="board"></section>
+      </main>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
