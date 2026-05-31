@@ -8,6 +8,12 @@
 
 Define the risk register model for the Construction Board.
 
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
+
 < Scope >
 
 Risk register modeling only.
@@ -22,6 +28,7 @@ Risk is a known uncertainty.
 The board must not wait for surprise to name a risk.
 
 Unwritten risk becomes surprise.
+Risk is not failure.
 
 # 2 Risk Model
 
@@ -74,6 +81,8 @@ Risk changes execution plan.
 
 Risk register exists so the human can see what may fail before failure becomes hidden.
 
+Risk Register shows uncertainty.
+
 # 6 Risk Boundaries
 
 < Boundaries >
@@ -98,4 +107,4 @@ It protects:
 - awareness
 - mitigation
 - fallback planning
-- review timing`r`n
+- review timing

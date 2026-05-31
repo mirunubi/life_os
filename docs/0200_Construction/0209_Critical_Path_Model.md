@@ -3,10 +3,18 @@
 % root\docs\0200_Construction\0200_Construction_Readme.md %
 % root\docs\0200_Construction\0203_Timeline_Model.md %
 % root\docs\0200_Construction\0206_Whiteboard_Model.md %
+% root\docs\0200_Construction\0207_Dependency_Model.md %
+% root\docs\0200_Construction\0208_Resource_Model.md %
 
 < Purpose >
 
-Define the relationship between tasks and projects along the construction critical path.
+Define the critical path model for the Construction Board.
+
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
 
 < Scope >
 
@@ -39,24 +47,20 @@ Task relationships follow a predecessor-to-successor shape:
 
 PREDECESSOR
 
-↓
-
+??
 CURRENT TASK
 
-↓
-
+??
 SUCCESSOR
 
 Example:
 
 Store Contract
 
-↓
-
+??
 Business Registration Process
 
-↓
-
+??
 Store Opening
 
 # 3 Dependency Types
@@ -107,24 +111,20 @@ The critical path supports graph-style reading of progress:
 
 [Health Recovery]
 
-↓
-
+??
 [Restaurant Work Experience]
 
-↓
-
+??
 [Menu Prototype]
 
 [OS v1]
 
-↓
-
+??
 [Store Operation Support]
 
 Both connect to:
 
-↓
-
+??
 [Store Opening]
 
 The visual model helps the human see sequence, overlap, and downstream consequence.
@@ -158,12 +158,10 @@ Example:
 
 Store Contract delay 30 days
 
-↓
-
+??
 Interior delayed
 
-↓
-
+??
 Opening delayed
 
 Delay impact should remain visible so downstream risk is not hidden.
@@ -183,9 +181,11 @@ It is the chain that matters most for execution readiness.
 
 The construction model family has three different questions:
 
-- Whiteboard: what should receive my attention?
-- Timeline: when should it happen?
-- Critical Path: why and in what order?
+- Whiteboard shows attention.
+- Dependency shows prerequisites.
+- Resource shows feasibility.
+- Timeline shows when.
+- Critical Path shows why and in what order.
 
 These views support each other without replacing each other.
 
@@ -215,4 +215,4 @@ It protects:
 - downstream awareness
 - blocker visibility
 - execution honesty
-- reviewable sequencing`r`n
+- reviewable sequencing

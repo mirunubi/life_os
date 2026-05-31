@@ -41,4 +41,149 @@ The system supports:
 - long term goals
 - ideas
 
-The system supports the human without replacing the human.`r`n
+The system supports the human without replacing the human.
+
+# 4 Life OS Knowledge Architecture (3-Tier)
+
+< Knowledge Architecture >
+
+life_os uses a 3-tier knowledge architecture so documentation can scale without losing meaning.
+
+The architecture separates:
+
+1. Knowledge navigation
+2. Atomic executable truth
+3. Deep reasoning and learning
+
+## 4.1 Propaedia Layer
+
+< Propaedia >
+
+Purpose:
+
+- knowledge map and navigation
+
+Answers:
+
+- "Where does this belong?"
+
+Role:
+
+- organize and connect knowledge
+
+Examples:
+
+- system principles
+- document index
+- domain map
+- project map
+- phase map
+
+Principle:
+
+- Navigation before detail.
+
+## 4.2 Micropaedia Layer
+
+< Micropaedia >
+
+Purpose:
+
+- atomic execution truth
+
+Answers:
+
+- "What is the current rule?"
+
+Characteristics:
+
+- small
+- self-contained
+- reviewable
+- executable
+
+Examples:
+
+- routine rule
+- investment rule
+- phase gate
+- checklist
+- project state rule
+
+Principle:
+
+- One document = one reviewable knowledge unit.
+
+Avoid giant documents.
+
+## 4.3 Macropaedia Layer
+
+< Macropaedia >
+
+Purpose:
+
+- deep understanding and learning
+
+Answers:
+
+- "Why was this decision made?"
+- "What happened?"
+- "What should change?"
+
+Examples:
+
+- lessons learned
+- failure reviews
+- decision analysis
+- personal casebooks
+- yearly reviews
+
+Principle:
+
+- Reasoning is preserved.
+- Do not mix explanation into atomic rules.
+
+## 4.4 Cross Layer Doctrine
+
+< Doctrine >
+
+Propaedia without Micropaedia
+
+=
+
+map without execution.
+
+Micropaedia without Propaedia
+
+=
+
+lost fragments.
+
+Macropaedia without Micropaedia
+
+=
+
+ideas without action.
+
+## 4.5 AI Readiness Principle
+
+< AI Readiness >
+
+Future AI retrieval must:
+
+1. Locate knowledge (Propaedia)
+2. Execute current rules (Micropaedia)
+3. Understand reasoning (Macropaedia)
+
+## 4.6 life_os Application
+
+< Application >
+
+Apply the unified 3-tier model to:
+
+- Phase 1: Personal Construction Board
+- Phase 2: Investment / Health / Routine
+- Phase 3: Personal Agent
+- Phase 4: Long-term AI memory
+
+Do not create separate knowledge models.

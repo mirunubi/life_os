@@ -7,6 +7,12 @@
 
 Define the Whiteboard model for the user's mental workspace.
 
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
+
 < Scope >
 
 Whiteboard modeling only.
@@ -68,9 +74,9 @@ Not executed.
 
 Examples:
 
-- AI agent
-- Physical AI
-- SaaS expansion
+- book idea
+- future trip plan
+- home office upgrade
 
 ## 2.5 DONE
 
@@ -181,7 +187,7 @@ It does not replace task management or execution discipline.
 
 # 9 Whiteboard Summary
 
-Whiteboard is the user’s mental workspace made visible.
+Whiteboard is the user's mental workspace made visible.
 
 It helps the human keep track of:
 
@@ -195,4 +201,4 @@ It protects:
 - attention
 - history
 - resource awareness
-- reviewability`r`n
+- reviewability

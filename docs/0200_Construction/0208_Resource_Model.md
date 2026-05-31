@@ -7,6 +7,12 @@
 
 Define the resource model for execution feasibility in the Construction Board.
 
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
+
 < Scope >
 
 Resource modeling only.
@@ -117,4 +123,4 @@ It protects:
 - energy
 - money
 - attention
-- human bottleneck awareness`r`n
+- human bottleneck awareness

@@ -10,6 +10,12 @@
 
 Define the readiness score model for the Construction Board.
 
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
+
 < Scope >
 
 Readiness modeling only.
@@ -27,6 +33,7 @@ Readiness is not emotion.
 Readiness is evidence.
 
 Hope is not readiness.
+Readiness is evidence, not emotion.
 
 # 2 Readiness Categories
 
@@ -89,6 +96,12 @@ A blocked item must be visible.
 
 Readiness must not hide risk, punch items, or unresolved dependencies.
 
+# 5 Readiness Score Meaning
+
+< Meaning >
+
+Readiness Score shows phase transition evidence.
+
 # 7 Readiness Boundaries
 
 < Boundaries >
@@ -114,4 +127,6 @@ It protects:
 - evidence
 - visibility
 - phase judgment
-- execution honesty`r`n
+- execution honesty
+
+Readiness Score shows phase transition evidence.

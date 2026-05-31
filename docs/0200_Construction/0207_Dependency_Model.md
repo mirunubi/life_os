@@ -7,6 +7,12 @@
 
 Define dependency relationships for the Construction Board.
 
+This is a Micropaedia-level knowledge unit.
+
+Layer:
+
+Micropaedia
+
 < Scope >
 
 Dependency modeling only.
@@ -40,7 +46,7 @@ Menu testing requires Health recovery completed.
 
 Example:
 
-Store opening requires Funding ready and Menu prototype approved.
+Project launch requires Funding ready and Menu prototype approved.
 
 ## 2.3 Time Dependency
 
@@ -114,4 +120,4 @@ It protects:
 - execution timing
 - reviewability
 - reason history
-- future success`r`n
+- future success
