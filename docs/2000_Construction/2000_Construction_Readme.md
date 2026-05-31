@@ -24,6 +24,12 @@ Construction Board tracks:
 - dependencies
 - gates
 - reviews
+- actions
+- evidence
+- progress
+- blockers
+- replanning
+- recovery
 
 ## Construction Knowledge Map
 
@@ -73,6 +79,21 @@ Purpose:
 
 - prevent premature phase transition
 
+### 5. Execution Layer
+
+- `2025 Action`
+- `2026 Evidence`
+- `2027 Progress`
+- `2028 Blocker`
+- `2029 Replanning`
+- `2030 Recovery`
+
+Purpose:
+
+- preserve actual execution evidence
+- recover after interruption
+- keep plan changes reviewable
+
 Construction Board is not a todo app.
 Todo manages tasks.
 Construction Board manages direction.
@@ -95,6 +116,7 @@ Construction Board answers:
 - "Am I moving toward the right future?"
 
 The construction domain preserves intention, progress, dependency, and decision history.`r`n
+The construction domain also preserves action evidence, blockers, replanning, and recovery.
 
 Idea
 
@@ -118,3 +140,21 @@ Handoff
 
 ??
 Review
+
+??
+Action
+
+??
+Evidence
+
+??
+Progress
+
+??
+Blocker
+
+??
+Replanning
+
+??
+Recovery
