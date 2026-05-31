@@ -410,12 +410,26 @@ textarea {
   .focus-strip {
     width: 100%;
     max-width: none;
-    padding: 10px;
+    padding: 8px 10px;
     text-align: left;
     justify-items: start;
   }
 
+  .focus-crumb {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .focus-meta {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
   .focus-actions {
     justify-content: flex-start;
+  }
+
+  .focus-actions button {
+    padding: 8px 12px;
   }
 }
