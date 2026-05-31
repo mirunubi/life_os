@@ -10,16 +10,10 @@ export function createConstructionRepository(options = {}) {
     localRepository,
     supabaseRepository,
     load(fallbackSnapshot = null) {
-      const remote = supabaseRepository.load();
-      if (remote) {
-        return remote;
-      }
-
       return localRepository.load(fallbackSnapshot);
     },
     saveSnapshot(snapshot) {
       localRepository.saveSnapshot(snapshot);
-      supabaseRepository.saveSnapshot(snapshot);
       return snapshot;
     },
     hydrateRemote() {
