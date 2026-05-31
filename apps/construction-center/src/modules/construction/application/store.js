@@ -102,6 +102,7 @@ export function createConstructionStore(seedState) {
   }
 
   return {
+    repository,
     getState,
     setView,
     setSelection,

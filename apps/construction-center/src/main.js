@@ -27,6 +27,7 @@ const relationshipMutations = createRelationshipMutations(stateStore);
 const reviewMutations = createReviewMutations(stateStore);
 const taskMutations = createTaskMutations(stateStore);
 let pendingTrailFocus = false;
+const runtimeEnv = getRuntimeEnv();
 
 const nodes = {
   nav: document.getElementById("nav"),
@@ -240,6 +241,20 @@ function openSelectedTrail() {
 
   pendingTrailFocus = true;
   setView("command");
+}
+
+function getRuntimeEnv() {
+  try {
+    return import.meta?.env || {};
+  } catch {
+    return {};
+  }
+}
+
+if (runtimeEnv.VITE_ENABLE_REMOTE_HYDRATION_TEST === "true") {
+  globalThis.__life_os_construction_hydrate_remote = async () => {
+    return stateStore.repository?.hydrateRemoteTest?.() || null;
+  };
 }
 
 window.addEventListener("hashchange", render);

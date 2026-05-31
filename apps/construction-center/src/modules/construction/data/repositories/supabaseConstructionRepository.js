@@ -4,6 +4,8 @@ export function createSupabaseConstructionRepository(options = {}) {
     url: options.url || runtimeEnv.VITE_SUPABASE_URL || "",
     anonKey: options.anonKey || runtimeEnv.VITE_SUPABASE_ANON_KEY || "",
   };
+  const enableRemoteHydrationTest =
+    Boolean(options.enableRemoteHydrationTest) || runtimeEnv.VITE_ENABLE_REMOTE_HYDRATION_TEST === "true";
 
   return {
     config,
@@ -18,6 +20,13 @@ export function createSupabaseConstructionRepository(options = {}) {
       } catch {
         return null;
       }
+    },
+    async hydrateRemoteTest() {
+      if (!enableRemoteHydrationTest) {
+        return null;
+      }
+
+      return this.load();
     },
     saveSnapshot(snapshot) {
       return snapshot;

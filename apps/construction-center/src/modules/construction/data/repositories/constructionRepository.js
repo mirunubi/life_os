@@ -19,6 +19,9 @@ export function createConstructionRepository(options = {}) {
     hydrateRemote() {
       return supabaseRepository.load();
     },
+    hydrateRemoteTest() {
+      return supabaseRepository.hydrateRemoteTest();
+    },
     mirrorRemote(snapshot) {
       return supabaseRepository.saveSnapshot(snapshot);
     },
