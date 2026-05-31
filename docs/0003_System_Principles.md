@@ -13,7 +13,16 @@
 
 life_os exists because human memory is unreliable.
 
-It preserves intention, decision reason, and review history so the human can keep moving even when memory, energy, or attention changes.
+It preserves experience, evidence, review, knowledge, and better future decisions so the human can keep moving even when memory, energy, or attention changes.
+Operational knowledge exists to preserve survivability across a long lifecycle.
+
+Memory will fail.
+Plans will break.
+Environment will change.
+Failures will happen.
+The system must survive.
+
+Knowledge is a survival mechanism, not the final identity.
 
 # 2 System Principles
 
@@ -43,11 +52,11 @@ The system supports:
 
 The system supports the human without replacing the human.
 
-# 4 Life OS Knowledge Architecture (3-Tier)
+# 4 Britannica Knowledge Model (3-Tier)
 
-< Knowledge Architecture >
+< Knowledge Model >
 
-life_os uses a 3-tier knowledge architecture so documentation can scale without losing meaning.
+life_os uses a Britannica-style knowledge model so documentation can scale without losing meaning and support survivability over decades.
 
 The architecture separates:
 
@@ -187,3 +196,55 @@ Apply the unified 3-tier model to:
 - Phase 4: Long-term AI memory
 
 Do not create separate knowledge models.
+
+## 4.7 Human Authority Principle
+
+< Human Authority >
+
+System recommends.
+Human decides.
+
+Evidence != Approval.
+
+Recommendation != Execution.
+
+Visibility != Authority.
+
+## 4.8 Universal Pipeline
+
+< Pipeline >
+
+Event -> Evidence -> Review -> Recovery -> Lesson -> Knowledge -> Adaptation -> Continued Execution
+
+# 5 Evolution Governance
+
+< Governance >
+
+There is no final version.
+
+Track:
+
+- why changed
+- what evidence
+- what result
+- what was learned
+
+# 6 Naming Governance
+
+< Naming >
+
+Life OS currently uses global documents as the active standard:
+
+- `NNNN_Pascal_Snake_Name.md`
+
+Micropaedia local serial v2 is future-only and must wait for the activation gate.
+
+Future Micropaedia v2 pattern:
+
+- `{TYPE}-{DOMAIN}-{ZONE}-{SERIAL}_{Title}.md`
+
+Construction, Investment, Health, and Routine may later produce Micropaedia atoms, but not yet.
+
+Existing `2000`-band documents remain valid global documents.
+
+Knowledge language supports the survivability platform; it does not replace it.

@@ -7,8 +7,21 @@
 << life_os documentation foundation >>
 << docs-first, print-review-first, reviewable, traceable >>
 
-life_os is a Personal Execution Integrity System.
-It exists to help a human preserve intention, preserve decision reason, show current state, and support review.
+life_os is a Personal Operational Survivability Platform.
+It exists to help a human survive, recover, learn, adapt, and continue across a long life.
+
+life_os uses operational knowledge to preserve long-term survivability.
+Knowledge is supporting architecture for survivability, not the identity itself.
+
+The knowledge layer serves survival.
+Knowledge is not the final identity.
+
+life_os is not a task manager.
+It is:
+
+- an operational memory system
+- a decision learning system
+- a knowledge evolution platform
 
 This documentation space is independent.
 It is not an application implementation space.
@@ -49,9 +62,14 @@ It helps the project remain readable when memory, energy, or attention changes.
 
 < Philosophy >
 
-Action creates record.
-Record enables review.
-Review improves execution.
+Experience creates evidence.
+Evidence enables review.
+Review creates knowledge.
+Knowledge improves future execution.
+
+Experience -> Evidence -> Review -> Knowledge -> Better Future Decisions
+
+Survive -> Recover -> Learn -> Adapt -> Continue
 
 The system supports the human.
 The system does not replace the human.`r`n
