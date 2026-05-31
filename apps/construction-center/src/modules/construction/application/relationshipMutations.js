@@ -1,5 +1,5 @@
-import { createRelationship as createRelationshipModel } from "../domain/models.js";
-import { appendEvent, createId } from "./eventLog.js";
+import { createRelationship as createRelationshipModel } from "../domain/models.js?v=20260601b";
+import { appendEvent, createId } from "./eventLog.js?v=20260601b";
 
 const RELATIONSHIP_TYPES = ["contains", "depends_on", "blocks", "related_to"];
 

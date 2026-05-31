@@ -1,5 +1,5 @@
-import { createAction as createActionModel } from "../domain/models.js";
-import { appendEvent, createId } from "./eventLog.js";
+import { createAction as createActionModel } from "../domain/models.js?v=20260601b";
+import { appendEvent, createId } from "./eventLog.js?v=20260601b";
 
 export function createActionMutations(store) {
   function createAction(input = {}) {

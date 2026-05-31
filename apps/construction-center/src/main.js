@@ -1,10 +1,13 @@
-import { createConstructionStore } from "./modules/construction/application/store.js";
-import { createActionMutations } from "./modules/construction/application/actionMutations.js";
-import { createEvidenceMutations } from "./modules/construction/application/evidenceMutations.js";
-import { createProjectMutations } from "./modules/construction/application/projectMutations.js";
-import { createRelationshipMutations } from "./modules/construction/application/relationshipMutations.js";
-import { createTaskMutations } from "./modules/construction/application/taskMutations.js";
-import { createConstructionSeed } from "./modules/construction/data/seed.js";
+import { createConstructionStore } from "./modules/construction/application/store.js?v=20260601b";
+import { createActionMutations } from "./modules/construction/application/actionMutations.js?v=20260601b";
+import { createEvidenceMutations } from "./modules/construction/application/evidenceMutations.js?v=20260601b";
+import { createLessonMutations } from "./modules/construction/application/lessonMutations.js?v=20260601b";
+import { createProjectMutations } from "./modules/construction/application/projectMutations.js?v=20260601b";
+import { createRecoveryMutations } from "./modules/construction/application/recoveryMutations.js?v=20260601b";
+import { createRelationshipMutations } from "./modules/construction/application/relationshipMutations.js?v=20260601b";
+import { createReviewMutations } from "./modules/construction/application/reviewMutations.js?v=20260601b";
+import { createTaskMutations } from "./modules/construction/application/taskMutations.js?v=20260601b";
+import { createConstructionSeed } from "./modules/construction/data/seed.js?v=20260601b";
 import {
   getScreenMeta,
   renderFocusStrip,
@@ -12,13 +15,16 @@ import {
   renderNavigation,
   renderScreen,
   renderSummary,
-} from "./modules/construction/presentation/screens.js";
+} from "./modules/construction/presentation/screens.js?v=20260601b";
 
 const stateStore = createConstructionStore(createConstructionSeed());
 const actionMutations = createActionMutations(stateStore);
 const evidenceMutations = createEvidenceMutations(stateStore);
+const lessonMutations = createLessonMutations(stateStore);
 const projectMutations = createProjectMutations(stateStore);
+const recoveryMutations = createRecoveryMutations(stateStore);
 const relationshipMutations = createRelationshipMutations(stateStore);
+const reviewMutations = createReviewMutations(stateStore);
 const taskMutations = createTaskMutations(stateStore);
 let pendingTrailFocus = false;
 
@@ -117,6 +123,15 @@ function handleSubmit(event) {
       break;
     case "evidence-create":
       evidenceMutations.createEvidence(payload);
+      break;
+    case "review-create":
+      reviewMutations.createReview(payload);
+      break;
+    case "lesson-create":
+      lessonMutations.createLesson(payload);
+      break;
+    case "recovery-create":
+      recoveryMutations.createRecovery(payload);
       break;
     case "relationship-create":
       relationshipMutations.createRelationship(payload);

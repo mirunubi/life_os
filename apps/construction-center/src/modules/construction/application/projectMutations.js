@@ -1,6 +1,6 @@
-import { createProject as createProjectModel } from "../domain/models.js";
-import { appendEvent, createId } from "./eventLog.js";
-import { appendStateRecord } from "./stateLog.js";
+import { createProject as createProjectModel } from "../domain/models.js?v=20260601b";
+import { appendEvent, createId } from "./eventLog.js?v=20260601b";
+import { appendStateRecord } from "./stateLog.js?v=20260601b";
 
 const PROJECT_STATUSES = ["IDEA", "PLANNED", "ACTIVE", "PAUSED", "BLOCKED", "COMPLETED", "ARCHIVED"];
 

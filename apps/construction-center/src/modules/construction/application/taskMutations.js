@@ -1,6 +1,6 @@
-import { createTask as createTaskModel } from "../domain/models.js";
-import { appendEvent, createId } from "./eventLog.js";
-import { appendStateRecord } from "./stateLog.js";
+import { createTask as createTaskModel } from "../domain/models.js?v=20260601b";
+import { appendEvent, createId } from "./eventLog.js?v=20260601b";
+import { appendStateRecord } from "./stateLog.js?v=20260601b";
 
 const TASK_STATUSES = ["TODO", "READY", "ACTIVE", "WAITING", "BLOCKED", "PAUSED", "DONE"];
 const TASK_PRIORITIES = ["LOW", "MEDIUM", "HIGH"];

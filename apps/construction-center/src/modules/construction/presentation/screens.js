@@ -3,7 +3,7 @@ import {
   getRecentActionEvidenceTraces,
   getRecentGraphChanges,
   getTaskHistory,
-} from "../application/historySelectors.js";
+} from "../application/historySelectors.js?v=20260601b";
 
 const SCREEN_META = {
   command: {
@@ -370,14 +370,24 @@ function renderReviewBoard(state) {
   return `
     <div class="grid-2">
       <section class="card">
-        <h3>Reviews</h3>
-        <div class="stack">${state.reviews.map(renderReviewItem).join("") || `<div class="note">No reviews yet.</div>`}</div>
+        <h3>Create review</h3>
+        ${renderReviewCreateForm(state.projects, state.tasks, state.actions, state.evidence)}
       </section>
       <section class="card">
-        <h3>Decisions, lessons, and freeze notes</h3>
+        <h3>Create lesson</h3>
+        ${renderLessonCreateForm(state.projects, state.tasks, state.actions, state.evidence, state.reviews)}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="card">
+        <h3>Recent reviews</h3>
+        <div class="stack">${recentItems(state.reviews, 6).map(renderReviewItem).join("") || `<div class="note">No reviews yet.</div>`}</div>
+      </section>
+      <section class="card">
+        <h3>Recent lessons</h3>
         <div class="stack">
-          ${state.decisions.map(renderDecisionItem).join("") || `<div class="note">No decisions yet.</div>`}
-          ${state.lessons.map(renderLessonItem).join("") || `<div class="note">No lessons yet.</div>`}
+          ${recentItems(state.lessons, 6).map(renderLessonItem).join("") || `<div class="note">No lessons yet.</div>`}
         </div>
       </section>
     </div>
@@ -388,15 +398,14 @@ function renderRecoveryBoard(state) {
   return `
     <div class="grid-2">
       <section class="card">
-        <h3>Recovery</h3>
-        <div class="stack">${state.recoveries.map(renderRecoveryItem).join("") || `<div class="note">No recovery state yet.</div>`}</div>
+        <h3>Create recovery</h3>
+        ${renderRecoveryCreateForm(state.projects, state.tasks, state.actions, state.evidence, state.reviews)}
       </section>
       <section class="card">
-        <h3>Restart path</h3>
-        <div class="note">
-          Interruption is not abandonment.<br />
-          Reboot is not reset.<br />
-          Resume from the last valid state, not from memory alone.
+        <h3>Blocked and recovering</h3>
+        <div class="stack">
+          ${recentItems(state.tasks.filter((task) => task.status === "BLOCKED" || task.status === "WAITING"), 4).map((task) => renderTaskItem(task, state)).join("") || `<div class="note">No blocked tasks yet.</div>`}
+          ${recentItems(state.recoveries, 4).map(renderRecoveryItem).join("") || `<div class="note">No recovery state yet.</div>`}
         </div>
       </section>
     </div>
@@ -414,20 +423,17 @@ function renderSelectedObjectPanel(state) {
     `;
   }
 
+  const selected = resolveObjectRef(state, selectedType, selectedId);
+  if (!selected) {
+    return `<div class="note">Select a project or task to inspect its operational trail.</div>`;
+  }
+
   if (selectedType === "project") {
-    const project = state.projects.find((item) => item.id === selectedId);
-    if (!project) {
-      return `<div class="note">Select a project or task to inspect its operational trail.</div>`;
-    }
-    return renderProjectDrilldown(state, project);
+    return renderProjectDrilldown(state, selected);
   }
 
   if (selectedType === "task") {
-    const task = state.tasks.find((item) => item.id === selectedId);
-    if (!task) {
-      return `<div class="note">Select a project or task to inspect its operational trail.</div>`;
-    }
-    return renderTaskDrilldown(state, task);
+    return renderTaskDrilldown(state, selected);
   }
 
   return `<div class="note">Select a project or task to inspect its operational trail.</div>`;
@@ -469,6 +475,20 @@ function renderProjectDrilldown(state, project) {
       <section class="card">
         <h3>Action / evidence traces</h3>
         <div class="stack">${renderHistoryTimeline(history.filter((entry) => entry.kind === "action" || entry.kind === "evidence")) || `<div class="note">No action/evidence traces yet.</div>`}</div>
+      </section>
+    </div>
+    <div class="grid-3">
+      <section class="card">
+        <h3>Linked reviews</h3>
+        <div class="stack">${renderCollectionList(linkedReviewsForObject(state, "project", project.id), renderReviewItem, "No linked reviews yet.")}</div>
+      </section>
+      <section class="card">
+        <h3>Linked lessons</h3>
+        <div class="stack">${renderCollectionList(linkedLessonsForObject(state, "project", project.id), renderLessonItem, "No linked lessons yet.")}</div>
+      </section>
+      <section class="card">
+        <h3>Linked recoveries</h3>
+        <div class="stack">${renderCollectionList(linkedRecoveriesForObject(state, "project", project.id), renderRecoveryItem, "No linked recoveries yet.")}</div>
       </section>
     </div>
     <section class="card">
@@ -513,6 +533,20 @@ function renderTaskDrilldown(state, task) {
       <section class="card">
         <h3>Action / evidence traces</h3>
         <div class="stack">${renderHistoryTimeline(history.filter((entry) => entry.kind === "action" || entry.kind === "evidence")) || `<div class="note">No action/evidence traces yet.</div>`}</div>
+      </section>
+    </div>
+    <div class="grid-3">
+      <section class="card">
+        <h3>Linked reviews</h3>
+        <div class="stack">${renderCollectionList(linkedReviewsForObject(state, "task", task.id), renderReviewItem, "No linked reviews yet.")}</div>
+      </section>
+      <section class="card">
+        <h3>Linked lessons</h3>
+        <div class="stack">${renderCollectionList(linkedLessonsForObject(state, "task", task.id), renderLessonItem, "No linked lessons yet.")}</div>
+      </section>
+      <section class="card">
+        <h3>Linked recoveries</h3>
+        <div class="stack">${renderCollectionList(linkedRecoveriesForObject(state, "task", task.id), renderRecoveryItem, "No linked recoveries yet.")}</div>
       </section>
     </div>
     <section class="card">
@@ -957,6 +991,7 @@ function renderReviewItem(review) {
       <h4>${escapeHtml(review.title)}</h4>
       <div class="tiny">${escapeHtml(review.summary)}</div>
       <div class="tiny">${escapeHtml(review.result)}</div>
+      <div class="tiny">Project: ${escapeHtml(review.projectId || "n/a")} | Task: ${escapeHtml(review.taskId || "n/a")} | Action: ${escapeHtml(review.actionId || "n/a")} | Evidence: ${escapeHtml(review.evidenceId || "n/a")}</div>
     </div>
   `;
 }
@@ -978,6 +1013,7 @@ function renderLessonItem(lesson) {
     <div class="item">
       <h4>${escapeHtml(lesson.title)}</h4>
       <div class="tiny">${escapeHtml(lesson.source)}</div>
+      <div class="tiny">Project: ${escapeHtml(lesson.projectId || "n/a")} | Task: ${escapeHtml(lesson.taskId || "n/a")} | Action: ${escapeHtml(lesson.actionId || "n/a")} | Evidence: ${escapeHtml(lesson.evidenceId || "n/a")}</div>
     </div>
   `;
 }
@@ -988,7 +1024,206 @@ function renderRecoveryItem(recovery) {
       <h4>${escapeHtml(recovery.title)}</h4>
       <div class="tiny">${escapeHtml(recovery.interruption)}</div>
       <div class="tiny">${escapeHtml(recovery.nextSafeAction)}</div>
+      <div class="tiny">Project: ${escapeHtml(recovery.projectId || "n/a")} | Task: ${escapeHtml(recovery.taskId || "n/a")} | Action: ${escapeHtml(recovery.actionId || "n/a")} | Evidence: ${escapeHtml(recovery.evidenceId || "n/a")}</div>
     </div>
+  `;
+}
+
+function renderReviewCreateForm(projects, tasks, actions, evidence) {
+  const defaultProjectId = projects[0]?.id || "";
+  const defaultTaskId = tasks[0]?.id || "";
+  const defaultActionId = actions[actions.length - 1]?.id || "";
+  const defaultEvidenceId = evidence[evidence.length - 1]?.id || "";
+  return `
+    <form class="stack" data-mutation="review-create">
+      <div class="field-grid">
+        <label>
+          Title
+          <input name="title" required />
+        </label>
+        <label>
+          Project
+          <select name="projectId">
+            ${renderProjectOptions(projects, defaultProjectId)}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Task
+          <select name="taskId">
+            ${renderTaskOptions(tasks, defaultTaskId)}
+          </select>
+        </label>
+        <label>
+          Action
+          <select name="actionId">
+            ${renderReferenceOptions(actions, defaultActionId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Evidence
+          <select name="evidenceId">
+            ${renderReferenceOptions(evidence, defaultEvidenceId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+        <label>
+          Reviewed at
+          <input name="reviewedAt" type="datetime-local" />
+        </label>
+      </div>
+      <label>
+        Summary
+        <textarea name="summary"></textarea>
+      </label>
+      <label>
+        Result
+        <textarea name="result"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit">Record review</button>
+      </div>
+    </form>
+  `;
+}
+
+function renderLessonCreateForm(projects, tasks, actions, evidence, reviews) {
+  const defaultProjectId = projects[0]?.id || "";
+  const defaultTaskId = tasks[0]?.id || "";
+  const defaultReviewId = reviews[reviews.length - 1]?.id || "";
+  const defaultActionId = actions[actions.length - 1]?.id || "";
+  const defaultEvidenceId = evidence[evidence.length - 1]?.id || "";
+  return `
+    <form class="stack" data-mutation="lesson-create">
+      <div class="field-grid">
+        <label>
+          Title
+          <input name="title" required />
+        </label>
+        <label>
+          Source
+          <input name="source" placeholder="Review, event, or pattern source" />
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Project
+          <select name="projectId">
+            ${renderProjectOptions(projects, defaultProjectId)}
+          </select>
+        </label>
+        <label>
+          Task
+          <select name="taskId">
+            ${renderTaskOptions(tasks, defaultTaskId)}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Review
+          <select name="reviewId">
+            ${renderReferenceOptions(reviews, defaultReviewId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+        <label>
+          Action
+          <select name="actionId">
+            ${renderReferenceOptions(actions, defaultActionId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Evidence
+          <select name="evidenceId">
+            ${renderReferenceOptions(evidence, defaultEvidenceId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+        <label>
+          Learned at
+          <input name="learnedAt" type="datetime-local" />
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Record lesson</button>
+      </div>
+    </form>
+  `;
+}
+
+function renderRecoveryCreateForm(projects, tasks, actions, evidence, reviews) {
+  const defaultProjectId = projects[0]?.id || "";
+  const defaultTaskId = tasks[0]?.id || "";
+  const defaultReviewId = reviews[reviews.length - 1]?.id || "";
+  const defaultActionId = actions[actions.length - 1]?.id || "";
+  const defaultEvidenceId = evidence[evidence.length - 1]?.id || "";
+  return `
+    <form class="stack" data-mutation="recovery-create">
+      <div class="field-grid">
+        <label>
+          Title
+          <input name="title" required />
+        </label>
+        <label>
+          Interruption
+          <input name="interruption" placeholder="What stopped the work?" />
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Project
+          <select name="projectId">
+            ${renderProjectOptions(projects, defaultProjectId)}
+          </select>
+        </label>
+        <label>
+          Task
+          <select name="taskId">
+            ${renderTaskOptions(tasks, defaultTaskId)}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Review
+          <select name="reviewId">
+            ${renderReferenceOptions(reviews, defaultReviewId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+        <label>
+          Action
+          <select name="actionId">
+            ${renderReferenceOptions(actions, defaultActionId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+      </div>
+      <div class="field-grid">
+        <label>
+          Evidence
+          <select name="evidenceId">
+            ${renderReferenceOptions(evidence, defaultEvidenceId, (item) => item.title, "Not linked")}
+          </select>
+        </label>
+        <label>
+          Last valid state
+          <input name="lastValidState" />
+        </label>
+      </div>
+      <label>
+        Next safe action
+        <input name="nextSafeAction" />
+      </label>
+      <label>
+        Notes
+        <textarea name="notes"></textarea>
+      </label>
+      <div class="form-actions">
+        <button type="submit">Record recovery</button>
+      </div>
+    </form>
   `;
 }
 
@@ -1079,6 +1314,19 @@ function renderOptions(values, selectedValue) {
     .join("");
 }
 
+function renderReferenceOptions(items, selectedValue, labelGetter, emptyLabel = "Not linked") {
+  const baseOptions = [
+    `<option value="" ${selectedValue ? "" : "selected"}>${escapeHtml(emptyLabel)}</option>`,
+    ...items.map(
+      (item) => `
+        <option value="${escapeHtml(item.id)}" ${item.id === selectedValue ? "selected" : ""}>
+          ${escapeHtml(labelGetter(item))}
+        </option>`
+    ),
+  ];
+  return baseOptions.join("");
+}
+
 function renderStateButtons(kind, id, states) {
   return states
     .map(
@@ -1116,6 +1364,32 @@ function renderRelationshipTrail(state, relationships, objectType, objectId) {
     .join("");
 }
 
+function renderCollectionList(items, renderer, emptyMessage) {
+  if (!items.length) {
+    return `<div class="note">${escapeHtml(emptyMessage)}</div>`;
+  }
+
+  return items.map(renderer).join("");
+}
+
+function linkedReviewsForObject(state, objectType, objectId) {
+  return (state.reviews || []).filter((review) => {
+    return [review.projectId, review.taskId, review.actionId, review.evidenceId].includes(objectId);
+  });
+}
+
+function linkedLessonsForObject(state, objectType, objectId) {
+  return (state.lessons || []).filter((lesson) => {
+    return [lesson.projectId, lesson.taskId, lesson.actionId, lesson.evidenceId, lesson.reviewId].includes(objectId);
+  });
+}
+
+function linkedRecoveriesForObject(state, objectType, objectId) {
+  return (state.recoveries || []).filter((recovery) => {
+    return [recovery.projectId, recovery.taskId, recovery.actionId, recovery.evidenceId, recovery.reviewId].includes(objectId);
+  });
+}
+
 function renderRelationshipEndpoint(state, type, id) {
   const resolved = resolveObjectRef(state, type, id);
   if (!resolved) {
@@ -1128,6 +1402,25 @@ function renderRelationshipEndpoint(state, type, id) {
       ${escapeHtml(type)}: ${escapeHtml(label)}
     </button>
   `;
+}
+
+function relatedTaskIdsForProject(state, projectId) {
+  return (state.tasks || [])
+    .filter((task) => task.projectId === projectId)
+    .map((task) => task.title || task.id);
+}
+
+function relationshipsForObject(state, objectType, objectId) {
+  return (state.relationships || []).filter((relationship) => {
+    if (relationship.status !== "ACTIVE") {
+      return false;
+    }
+
+    return (
+      (relationship.sourceType === objectType && relationship.sourceId === objectId) ||
+      (relationship.targetType === objectType && relationship.targetId === objectId)
+    );
+  });
 }
 
 function resolveObjectRef(state, type, id) {

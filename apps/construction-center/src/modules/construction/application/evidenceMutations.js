@@ -1,5 +1,5 @@
-import { createEvidence as createEvidenceModel } from "../domain/models.js";
-import { appendEvent, createId } from "./eventLog.js";
+import { createEvidence as createEvidenceModel } from "../domain/models.js?v=20260601b";
+import { appendEvent, createId } from "./eventLog.js?v=20260601b";
 
 export function createEvidenceMutations(store) {
   function createEvidence(input = {}) {

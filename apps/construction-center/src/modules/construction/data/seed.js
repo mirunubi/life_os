@@ -10,7 +10,7 @@ import {
   createReview,
   createState,
   createTask,
-} from "../domain/models.js";
+} from "../domain/models.js?v=20260601b";
 
 const now = () => new Date().toISOString();
 
