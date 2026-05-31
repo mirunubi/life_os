@@ -35,13 +35,15 @@ It helps the project remain readable when memory, energy, or attention changes.
 
 < Domains >
 
-- 0100 Architecture
-- 0200 Construction
-- 0300 Investment
-- 0400 Health
-- 0500 Routine
-- 0600 Audit
-- 0700 Future
+- 1000 Architecture
+- 2000 Construction
+- 3000 Investment
+- 4000 Health
+- 5000 Routine
+- 6000 Audit
+- 7000 Future
+- 8000 Personal Agent / AI Readiness
+- 9000 Handoff / Current State / AI Collaboration
 
 # 4 Operating Philosophy
 
