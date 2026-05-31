@@ -1,24 +1,45 @@
+import { createConstructionRepository } from "../data/repositories/constructionRepository.js";
+
 const STORAGE_KEY = "life_os_construction_center_state_v2";
 
 export function createConstructionStore(seedState) {
-  let state = readState(seedState);
+  const repository = createConstructionRepository({
+    localOptions: { storageKey: STORAGE_KEY },
+  });
+  let state = readState(seedState, repository);
   const subscribers = new Set();
 
-  function readState(fallbackState) {
+  function readState(fallbackState, repo) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return clone(fallbackState);
-      const parsed = JSON.parse(raw);
+      const loaded = repo?.load?.(clone(fallbackState));
+      if (!loaded) {
+        return clone(fallbackState);
+      }
+
       return normalizeCollections({
         ...clone(fallbackState),
-        ...parsed,
+        ...loaded,
         meta: {
           ...clone(fallbackState).meta,
-          ...(parsed.meta || {}),
+          ...(loaded.meta || {}),
         },
       });
     } catch {
-      return clone(fallbackState);
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return clone(fallbackState);
+        const parsed = JSON.parse(raw);
+        return normalizeCollections({
+          ...clone(fallbackState),
+          ...parsed,
+          meta: {
+            ...clone(fallbackState).meta,
+            ...(parsed.meta || {}),
+          },
+        });
+      } catch {
+        return clone(fallbackState);
+      }
     }
   }
 
