@@ -113,6 +113,41 @@ Purpose:
 - validate assumptions
 - convert experience into reusable knowledge
 
+### 7. Operating Control Layer
+
+- `2036 Operating Manual`
+- `2037 Review Cadence`
+- `2038 Decision Rule`
+- `2039 Failure Pattern`
+- `2040 Freeze Criteria`
+
+Purpose:
+
+- explain how to use the Construction Board
+- keep the board from becoming endless
+- preserve review rhythm and decision discipline
+- define when v1 is complete enough to stop expanding
+
+### 8. Survivability Runtime
+
+- `2041 Command Board`
+- `2042 Project Portfolio`
+- `2043 Attention Allocation`
+- `2044 Life Capacity`
+- `2045 Daily Survival Loop`
+- `2046 Recovery Discipline`
+- `2047 Interruption Control`
+- `2048 Energy Resource`
+- `2049 Long Term Continuity`
+- `2050 Thirty Year Foundation`
+
+Purpose:
+
+- protect the human operator, not only the projects
+- support 30-year survivability
+- prevent dropout
+- keep recovery, continuity, and energy management visible
+
 Construction Board is not a todo app.
 Todo manages tasks.
 Construction Board manages direction.
